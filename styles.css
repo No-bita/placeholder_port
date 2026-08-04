@@ -1,32 +1,22 @@
 /* ==========================================================================
    AARYAN SHAH - Personal Site (Version 0)
-   Centered Gallery Installation Layout System (Sidebar Disabled)
+   Visual System: Track Spotlight Warmup, Staggered Reveal, Engraved CTAs & Particles
    ========================================================================== */
 
 :root {
   /* High-Contrast Focal Text (Dark Stencil on Lit Wall Spotlight) */
-  --text-focal-lead: #1a130c;
-  --text-focal-body: #2e2318;
-  --text-focal-sub: #483827;
+  --text-focal-lead: #18120c;
+  --text-focal-body: #2c2217;
+  --text-focal-sub: #423425;
 
   /* Left Dark Vertical Sidebar Panel (Disabled) */
   --sidebar-width: 0px;
   --sidebar-bg: rgba(12, 10, 8, 0.92);
   --sidebar-border: rgba(240, 225, 205, 0.08);
-  --sidebar-text: rgba(150, 135, 115, 0.55);
-  --sidebar-sub: rgba(115, 100, 82, 0.42);
-  --sidebar-hover-title: #ffffff;
-  --sidebar-hover-sub: rgba(232, 199, 146, 0.85);
 
   /* Accent Colors */
   --accent-gold: #e8c792;
   --accent-gold-glow: rgba(232, 199, 146, 0.45);
-
-  /* CTA Pill Colors (High Contrast Glassmorphism in Spotlight) */
-  --cta-bg: rgba(215, 202, 184, 0.38);
-  --cta-border: rgba(155, 140, 118, 0.45);
-  --cta-hover-bg: rgba(235, 222, 204, 0.8);
-  --cta-hover-border: rgba(125, 105, 80, 0.85);
 
   /* Fonts */
   --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -34,6 +24,7 @@
 
   /* Transitions */
   --transition-smooth: all 0.35s cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
 /* Reset */
@@ -56,7 +47,7 @@ html, body {
 }
 
 /* ==========================================================================
-   User Gallery Background Image & Track Spotlight Falloff Engine
+   Photorealistic Gallery Background & Track Spotlight Warmup Engine
    ========================================================================== */
 
 .gallery-bg-layer {
@@ -70,9 +61,10 @@ html, body {
   background-position: center bottom;
   background-repeat: no-repeat;
   filter: contrast(1.03) brightness(0.97);
+  animation: roomBgFadeIn 1.5s var(--ease-out-cubic) forwards;
 }
 
-/* Track Spotlight Mask: Focuses intense warm light on center note */
+/* Track Spotlight Mask: Warmup Animation on Entrance */
 .gallery-lighting-overlay {
   position: fixed;
   inset: 0;
@@ -85,9 +77,10 @@ html, body {
     rgba(6, 4, 3, 0.82) 75%,
     rgba(3, 2, 1, 0.95) 100%
   );
+  animation: spotlightWarmup 1.6s var(--ease-out-cubic) forwards;
 }
 
-/* Dust Particles Canvas inside the Overhead Spotlight Beam */
+/* Floating Dust Particles Canvas */
 .dust-canvas {
   position: fixed;
   inset: 0;
@@ -98,7 +91,7 @@ html, body {
 }
 
 /* ==========================================================================
-   Left Dark Vertical Sidebar Panel (Commented / Hidden)
+   Left Dark Vertical Sidebar Panel (Disabled)
    ========================================================================== */
 
 .dark-sidebar-panel {
@@ -106,7 +99,7 @@ html, body {
 }
 
 /* ==========================================================================
-   Level 1 Primary Focus: Center Wall Spotlight Note & CTAs
+   Level 1 Primary Focus: Spotlight Note Staggered Reveal
    ========================================================================== */
 
 .site-container {
@@ -121,7 +114,7 @@ html, body {
   box-sizing: border-box;
 }
 
-/* Main Spotlight Focal Block aligned under overhead track light & above bench */
+/* Main Spotlight Focal Block aligned under overhead track light */
 .center-wall-container {
   position: absolute;
   left: 51.2%;
@@ -162,8 +155,10 @@ html, body {
   filter: blur(35px);
   pointer-events: none;
   z-index: -1;
+  animation: glowPulse 10s ease-in-out infinite alternate;
 }
 
+/* Staggered Text Reveal Animations */
 .lead-heading {
   font-family: var(--font-serif);
   font-size: clamp(2.5rem, 4.2vw, 3.6rem);
@@ -173,6 +168,9 @@ html, body {
   margin-bottom: 1.1rem;
   letter-spacing: -0.01em;
   text-shadow: 0 1px 2px rgba(255, 245, 230, 0.25);
+  opacity: 0;
+  transform: translateY(14px);
+  animation: textStaggerFade 0.9s var(--ease-out-cubic) 0.35s forwards;
 }
 
 .body-text {
@@ -182,6 +180,9 @@ html, body {
   line-height: 1.48;
   color: var(--text-focal-body);
   margin-bottom: 1.4rem;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: textStaggerFade 0.9s var(--ease-out-cubic) 0.55s forwards;
 }
 
 .sub-text {
@@ -190,10 +191,13 @@ html, body {
   font-weight: 400;
   color: var(--text-focal-sub);
   margin-bottom: 2.6rem;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: textStaggerFade 0.9s var(--ease-out-cubic) 0.75s forwards;
 }
 
 /* ==========================================================================
-   Level 2 Focus: Action CTA Pills
+   Level 2 Focus: Engraved Action CTA Pills & Magnetic Hover
    ========================================================================== */
 
 .cta-actions {
@@ -221,7 +225,24 @@ html, body {
   text-decoration: none;
   backdrop-filter: blur(2px);
   box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.12), 0 1px 0 rgba(255, 255, 255, 0.15);
-  transition: var(--transition-smooth);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: background-color 0.35s var(--ease-out-cubic),
+              border-color 0.35s var(--ease-out-cubic),
+              transform 0.35s var(--ease-out-cubic),
+              box-shadow 0.35s var(--ease-out-cubic);
+}
+
+.cta-card:nth-child(1) {
+  animation: ctaStaggerFade 0.85s var(--ease-out-cubic) 0.95s forwards;
+}
+
+.cta-card:nth-child(2) {
+  animation: ctaStaggerFade 0.85s var(--ease-out-cubic) 1.1s forwards;
+}
+
+.cta-card:nth-child(3) {
+  animation: ctaStaggerFade 0.85s var(--ease-out-cubic) 1.25s forwards;
 }
 
 .cta-left-group {
@@ -232,7 +253,7 @@ html, body {
 
 .cta-icon {
   color: #231c15;
-  transition: var(--transition-smooth);
+  transition: transform 0.3s var(--ease-out-cubic), color 0.3s ease;
 }
 
 .cta-label {
@@ -243,19 +264,29 @@ html, body {
   font-size: 0.95rem;
   color: #231c15;
   opacity: 0.85;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition: transform 0.3s var(--ease-out-cubic), opacity 0.3s ease;
 }
 
+/* Hover & Active Press Feedback */
 .cta-card:hover {
   background-color: rgba(35, 28, 20, 0.09);
-  border-color: rgba(20, 15, 10, 0.85);
-  transform: translateY(-1px);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.1);
+  border-color: rgba(20, 15, 10, 0.88);
+  transform: translateY(-2px) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .cta-card:hover .cta-arrow {
   opacity: 1;
-  transform: translate(2px, -2px);
+  transform: translate(3px, -3px);
+}
+
+.cta-card:hover .cta-icon {
+  transform: scale(1.08);
+}
+
+.cta-card:active {
+  transform: translateY(0) scale(0.97) !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
 }
 
 /* ==========================================================================
@@ -278,7 +309,8 @@ html, body {
   color: rgba(185, 170, 150, 0.45);
   text-transform: uppercase;
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
-  transition: color 0.3s ease;
+  opacity: 0;
+  animation: footerFadeIn 1s var(--ease-out-cubic) 1.4s forwards;
 }
 
 .footer-left, .footer-right {
@@ -312,7 +344,7 @@ html, body {
   transform: translateY(20px);
   opacity: 0;
   pointer-events: none;
-  transition: transform 0.4s cubic-bezier(0.215, 0.61, 0.355, 1), opacity 0.4s ease;
+  transition: transform 0.4s var(--ease-out-cubic), opacity 0.4s ease;
 }
 
 .toast-notification.show {
@@ -321,16 +353,69 @@ html, body {
   pointer-events: auto;
 }
 
-/* Keyframe Animations */
-@keyframes statusPulse {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(0.95);
+/* ==========================================================================
+   Keyframe Animations
+   ========================================================================== */
+
+@keyframes roomBgFadeIn {
+  0% {
+    opacity: 0.2;
   }
-  50% {
+  100% {
     opacity: 1;
-    transform: scale(1.25);
-    box-shadow: 0 0 10px var(--accent-gold-glow);
+  }
+}
+
+@keyframes spotlightWarmup {
+  0% {
+    opacity: 0;
+    filter: brightness(0.6);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+@keyframes textStaggerFade {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ctaStaggerFade {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes footerFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes glowPulse {
+  0% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.04);
   }
 }
 
